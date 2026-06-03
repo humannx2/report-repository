@@ -24,6 +24,19 @@ class Settings(BaseSettings):
         description="SQLAlchemy database URL.",
     )
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _normalize_database_url(cls, value):
+        # Railway / Heroku expose Postgres as `postgres://` or `postgresql://`.
+        # SQLAlchemy 2 with psycopg3 needs the explicit `postgresql+psycopg://` scheme.
+        if not isinstance(value, str):
+            return value
+        if value.startswith("postgres://"):
+            value = "postgresql://" + value[len("postgres://"):]
+        if value.startswith("postgresql://"):
+            value = "postgresql+psycopg://" + value[len("postgresql://"):]
+        return value
+
     storage_dir: Path = Field(default=Path("./storage"))
     max_upload_mb: int = Field(default=50, ge=1, le=1024)
     allowed_extensions: Annotated[List[str], NoDecode] = Field(

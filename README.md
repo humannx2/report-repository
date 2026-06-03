@@ -63,6 +63,11 @@ flowchart LR
     API -->|"streamed read/write"| Disk["./storage/reports/{uuid}/"]
 ```
 
+## Deploy
+
+See [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md) for step-by-step Railway deployment
+(Postgres + backend + frontend + persistent volume).
+
 ## Roadmap (post v1)
 
 - Authentication (JWT or session) and per-user uploads
